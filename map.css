@@ -104,6 +104,8 @@ a.node {
     #thoughts    { --x: 79%; --y: 43%; }
     #destructive { --x: 84%; --y: 19%; }
     #borrowed    { --x: 88%; --y: 68%; }
+    #books       { --x: 14%; --y: 45%; }
+    #deleuze     { --x: 10%; --y: 62%; }
     #projects    { --x: 31%; --y: 67%; }
     #speech      { --x: 13%; --y: 85%; }
     #sql         { --x: 39%; --y: 92%; }
