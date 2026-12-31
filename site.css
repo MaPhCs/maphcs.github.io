@@ -1,0 +1,372 @@
+:root {
+    --ink: #172a39;
+    --muted: #54636d;
+    --accent: #185571;
+    --rule: #cbd4d5;
+    --paper: #faf9f5;
+    --sidebar: clamp(232px, 21vw, 316px);
+    --serif: Georgia, "Times New Roman", "Noto Serif KR", Batang, serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-left: var(--sidebar);
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.75 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.24em;
+    text-decoration-thickness: 1px;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    isolation: isolate;
+    width: var(--sidebar);
+    padding: clamp(40px, 7.5vh, 88px) clamp(24px, 3vw, 50px) 36px;
+    background: #162f43;
+    color: #f8f6ee;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/Algebraic_structures.png") 66% 100% / auto 67% no-repeat;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.42;
+    mask-image: linear-gradient(transparent 32%, #0003 46%, #000 67%, #000 87%, transparent 100%);
+}
+
+.sidebar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand {
+    font: 400 clamp(2.2rem, 3.25vw, 3.125rem)/1.06 var(--serif);
+    letter-spacing: -0.045em;
+}
+
+.brand em {
+    display: block;
+    color: #bcdbdf;
+}
+
+.sidebar nav {
+    display: grid;
+    width: 100%;
+    margin: clamp(40px, 8vh, 90px) 0;
+}
+
+.sidebar nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff29;
+    padding: 0.7em 0;
+    color: #dce6ed;
+    font-size: 1.0625rem;
+}
+
+.sidebar nav a:first-child {
+    border-top: 1px solid #ffffff29;
+}
+
+.sidebar [aria-current] {
+    font-weight: 650;
+    color: white;
+}
+
+.sidebar [aria-current]::after {
+    content: "→";
+    font: 1.375rem var(--serif);
+    color: #bcdbdf;
+}
+
+.github {
+    margin-top: auto;
+    font-size: 0.9375rem;
+    text-shadow: 0 0 4px #162f43;
+}
+
+.github span {
+    margin-left: 4px;
+}
+
+.sidebar nav a:hover,
+.github:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.page {
+    width: min(100% - 88px, 720px);
+    margin: 0 auto;
+    padding: clamp(48px, 9vh, 100px) 0 76px;
+}
+
+.page h1 {
+    margin: 0;
+    font: 400 clamp(2.625rem, 5vw, 4.25rem)/1.2 var(--serif);
+    letter-spacing: -0.045em;
+}
+
+.page h2 {
+    margin: 44px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    font: italic 400 1.75rem/1.35 var(--serif);
+    letter-spacing: -0.025em;
+    color: var(--accent);
+}
+
+.email, #author a {
+    display: inline-block;
+    margin-top: 10px;
+    font: 0.9375rem/1.6 Consolas, monospace;
+}
+
+.profile dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 28px;
+    margin-bottom: 0;
+}
+
+.profile dt {
+    font-weight: 600;
+}
+
+.profile dd {
+    margin: 0;
+}
+
+.secondary, .profile article p, .essays span {
+    color: var(--muted);
+}
+
+.interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+    padding-left: 1.1em;
+}
+
+.profile article {
+    margin-bottom: 26px;
+    scroll-margin-top: 40px;
+}
+
+.profile article:target h3 {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.profile h3, .profile article p {
+    margin: 0;
+}
+
+.essays {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.essays a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    align-items: baseline;
+    padding: 16px 0 24px;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+}
+
+.essays strong {
+    font-size: 1.35rem;
+    letter-spacing: -0.035em;
+}
+
+.essays a:hover strong {
+    text-decoration: underline;
+}
+
+.essays span {
+    grid-column: 1 / -1;
+}
+
+.essay {
+    max-width: 660px;
+}
+
+.essay header {
+    margin: 40px 0 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.essay h1 {
+    margin-bottom: 10px;
+    font: 700 clamp(2rem, 4vw, 2.75rem)/1.3 "Malgun Gothic", sans-serif;
+}
+
+.essay p {
+    margin: 0 0 1.2em;
+    font-size: clamp(1.0625rem, 2vw, 1.125rem);
+    line-height: 1.85;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+}
+
+.essay .lead {
+    color: var(--accent);
+    font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+    font-weight: bold;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+.essay footer {
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+}
+
+.essay header p, .essay footer p, .essay nav, .essays time {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.essay h2 {
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+}
+
+.essay time {
+    margin-right: 12px;
+}
+
+.essay footer nav {
+    margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+    body {
+        padding: 0;
+    }
+
+    .sidebar {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        width: 100%;
+        padding: 22px 5vw 0;
+    }
+
+    .sidebar::before {
+        background-size: 90% auto;
+        background-position: right 44%;
+        mask-image: linear-gradient(90deg, transparent 15%, black 78%, transparent);
+        opacity: 0.25;
+    }
+
+    .brand {
+        font-size: clamp(1.45rem, 5.4vw, 2rem);
+    }
+
+    .brand em {
+        display: inline;
+    }
+
+    .github {
+        margin: 0;
+        font-size: 0.875rem;
+    }
+
+    .sidebar nav {
+        display: flex;
+        grid-row: 2;
+        grid-column: 1 / -1;
+        gap: clamp(16px, 5vw, 42px);
+        margin: 16px 0 0;
+    }
+
+    .sidebar nav a, .sidebar nav a:first-child {
+        padding: 10px 0 13px;
+        border: 0;
+        font-size: clamp(0.875rem, 3.8vw, 1rem);
+    }
+
+    .sidebar [aria-current] {
+        box-shadow: inset 0 -3px #bcdbdf;
+    }
+
+    .sidebar [aria-current]::after {
+        content: none;
+    }
+}
+
+@media (max-width: 620px) {
+    .page {
+        width: 88%;
+        padding: 36px 0 48px;
+    }
+
+    .interests, .profile dl {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .profile dd {
+        margin-bottom: 12px;
+    }
+
+    .essays a {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .essay header {
+        margin-top: 26px;
+    }
+}
+
+@media print {
+    .sidebar, nav {
+        display: none;
+    }
+
+    body, .page {
+        padding: 0;
+        width: 100%;
+    }
+}

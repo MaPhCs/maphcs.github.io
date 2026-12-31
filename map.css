@@ -1,0 +1,167 @@
+.map {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: radial-gradient(circle, #234a611a 0.85px, transparent 0.95px);
+    background-size: 22px 22px;
+}
+
+.node {
+    display: block;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.4;
+    text-align: center;
+}
+
+.node a, a.node {
+    text-decoration: none;
+}
+
+.node a:hover, a.node:hover {
+    color: #11648b;
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+}
+
+#author h1 {
+    margin: 0;
+    font: 400 clamp(2.7rem, 4.6vw, 4.875rem)/1.15 var(--serif);
+    letter-spacing: -0.055em;
+}
+
+#author a {
+    font-size: clamp(0.875rem, 1.22vw, 1rem);
+}
+
+h2.node {
+    font: italic 400 clamp(1.875rem, 2.75vw, 2.875rem)/1.2 var(--serif);
+    letter-spacing: -0.035em;
+}
+
+a.node {
+    font: 400 clamp(1.0625rem, 1.55vw, 1.5625rem)/1.35 var(--serif);
+    letter-spacing: -0.025em;
+}
+
+.node strong {
+    font-weight: 400;
+}
+
+.node span, .node time {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font: 0.875rem/1.4 "Segoe UI", "Malgun Gothic", sans-serif;
+    letter-spacing: 0;
+}
+
+.node span + span {
+    margin-top: 1px;
+    font-size: 0.8125rem;
+}
+
+.node time {
+    font-family: Consolas, monospace;
+}
+
+.edges {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: #425966;
+}
+
+.edges line {
+    stroke: currentColor;
+    stroke-width: 1.15;
+    marker-end: url(#tip);
+}
+
+.edges path {
+    fill: currentColor;
+}
+
+@media (min-width: 790px) {
+    .map {
+        height: max(680px, 100svh);
+    }
+
+    .node {
+        position: absolute;
+        width: max-content;
+        top: var(--y);
+        left: var(--x);
+        transform: translate(-50%, -50%);
+    }
+
+    #author      { --x: 46%; --y: 46%; }
+    #profile     { --x: 29%; --y: 27%; }
+    #undergrad   { --x: 15%; --y: 11%; }
+    #graduate    { --x: 50%; --y: 10%; }
+    #thoughts    { --x: 79%; --y: 43%; }
+    #destructive { --x: 84%; --y: 19%; }
+    #borrowed    { --x: 88%; --y: 68%; }
+    #projects    { --x: 31%; --y: 67%; }
+    #speech      { --x: 13%; --y: 85%; }
+    #sql         { --x: 39%; --y: 92%; }
+    #badminton   { --x: 64%; --y: 82%; }
+}
+
+@media (min-width: 790px) and (max-width: 1000px) {
+    .map {
+        min-height: 0;
+        height: max(670px, 100svh - 124px);
+    }
+}
+
+@media (max-width: 789px) {
+    .map {
+        padding: 36px 7vw 56px;
+    }
+
+    .edges {
+        display: none;
+    }
+
+    .node {
+        text-align: left;
+    }
+
+    #author h1 {
+        font-size: clamp(2.125rem, 8.4vw, 3rem);
+    }
+
+    .map section {
+        margin-top: 36px;
+    }
+
+    .map section > a {
+        position: relative;
+        margin-left: 8px;
+        padding: 18px 0 0 32px;
+        font-size: 1.1875rem;
+    }
+
+    .map section > a::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 20px;
+        height: 30px;
+        border: solid #677c86;
+        border-width: 0 0 1px 1px;
+    }
+
+    .map section > a:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 30px;
+        bottom: 0;
+        left: 0;
+        border-left: 1px solid #677c86;
+    }
+}

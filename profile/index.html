@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Confused thoughts</title>
+    <meta name="author" content="박진승">
+    <meta name="description" content="박진승의 전공, 연구 관심사와 프로젝트.">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <header class="sidebar">
+        <a class="brand" href="/" lang="en">Confused <em>thoughts</em></a>
+        <nav aria-label="주 메뉴" lang="en">
+            <a href="/">Home</a>
+            <a href="/profile/" aria-current="page">Profile</a>
+            <a href="/thoughts/">Thoughts</a>
+            <a href="/profile/#projects">Projects</a>
+        </nav>
+        <a class="github" href="https://github.com/MaPhCs" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="page profile">
+        <header>
+            <h1 lang="en">JinSeung, <em>Park</em></h1>
+            <a class="email" href="mailto:qwerasdfw@gmail.com">qwerasdfw@gmail.com</a>
+        </header>
+        <p>수학적 구조를 바탕으로 인공지능과 컴퓨터과학의 문제를 탐구하고 있습니다.</p>
+
+        <section id="education">
+            <h2>Education</h2>
+            <dl>
+                <dt>서강대학교</dt>
+                <dd>수학 · 물리학 전공 <span class="secondary">(컴퓨터공학 미이수)</span></dd>
+                <dt>서강대학교 대학원</dt>
+                <dd>수학과 데이터사이언스 전공</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Research Interests</h2>
+            <ul class="interests" lang="en">
+                <li>Category Theory &amp; SQL</li>
+                <li>Speech Processing</li>
+                <li>Machine Learning</li>
+                <li>Mathematical Optimization</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <article id="speech">
+                <h3>Speech Assessment</h3>
+                <p>음성의 감정, 운율 및 음향적 특성을 분석하고 평가하는 프로젝트</p>
+            </article>
+            <article id="sql">
+                <h3>SQL &amp; Category Theory</h3>
+                <p>범주론을 활용한 SQL 질의의 의미론과 최적화 연구</p>
+            </article>
+            <article id="badminton">
+                <h3>Badminton Simulator</h3>
+                <p>3D 기반 배드민턴 전술 분석 및 경기 시뮬레이션 프로젝트 구상</p>
+            </article>
+        </section>
+    </main>
+    <script>
+        const profileLink = document.querySelector('.sidebar a[href="/profile/"]');
+        const projectsLink = document.querySelector('.sidebar a[href="/profile/#projects"]');
+
+        function markCurrentSection() {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target?.closest("#projects")) {
+                profileLink.removeAttribute("aria-current");
+                projectsLink.setAttribute("aria-current", "location");
+            } else {
+                projectsLink.removeAttribute("aria-current");
+                profileLink.setAttribute("aria-current", "page");
+            }
+        }
+
+        window.addEventListener("hashchange", markCurrentSection);
+        markCurrentSection();
+    </script>
+</body>
+</html>

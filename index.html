@@ -2,160 +2,71 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Jinseung Park | Portfolio</title>
-
-    <style>
-        body {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 24px;
-            font-family: Arial, sans-serif;
-            background-color: #faf9f6;
-            color: #282828;
-            line-height: 1.8;
-        }
-
-        h1 {
-            font-size: 42px;
-            margin-bottom: 0;
-        }
-
-        h2 {
-            margin-top: 50px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-        }
-
-        a {
-            color: #376b59;
-        }
-
-        .project {
-            background: white;
-            padding: 20px;
-            margin-bottom: 16px;
-            border-radius: 12px;
-            border: 1px solid #e5e5e5;
-        }
-
-        .project h3 {
-            margin-top: 0;
-        }
-
-        #thoughts h2 {
-            margin-bottom: 0;
-        }
-
-        .thought-list {
-            list-style: none;
-            margin: 0 0 48px;
-            padding: 0;
-        }
-
-        .thought-list li {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 4px 16px;
-            padding: 16px 0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .thought-list a {
-            font-size: 1.125rem;
-            font-weight: bold;
-            text-underline-offset: 0.25em;
-        }
-
-        .thought-list time {
-            font-size: 0.875rem;
-            color: #626962;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confused thoughts</title>
+    <meta name="author" content="박진승">
+    <meta name="description" content="JinSeung, Park의 프로필과 수학, 데이터 과학, AI에 관한 글과 프로젝트.">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="/map.css">
+    <script defer src="/map.js"></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>Jinseung Park</h1>
-        <p>Mathematics · Data Science · AI Engineering</p>
-
-        <a href="https://github.com/MaPhCs">
-            GitHub
-        </a>
+    <header class="sidebar">
+        <a class="brand" href="/" lang="en">Confused <em>thoughts</em></a>
+        <nav aria-label="주 메뉴" lang="en">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/profile/">Profile</a>
+            <a href="/thoughts/">Thoughts</a>
+            <a href="/profile/#projects">Projects</a>
+        </nav>
+        <a class="github" href="https://github.com/MaPhCs" lang="en">GitHub <span aria-hidden="true">↗</span></a>
     </header>
+    <main class="map">
+        <svg class="edges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="tip" viewBox="0 0 10 8" refX="10" refY="4"
+                        markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+                    <path d="M0 0 L10 4 L0 8 L2.5 4 Z"/>
+                </marker>
+            </defs>
+        </svg>
 
-    <main>
-        <section>
-            <h2>About Me</h2>
+        <header id="author" class="node">
+            <h1 lang="en">JinSeung, <em>Park</em></h1>
+            <a href="mailto:qwerasdfw@gmail.com">qwerasdfw@gmail.com</a>
+        </header>
 
-            <p>
-                수학적 구조를 바탕으로 인공지능과
-                컴퓨터과학의 문제를 탐구하고 있습니다.
-            </p>
+        <section aria-labelledby="profile">
+            <h2 class="node" id="profile" data-to="author"><a href="/profile/">Profile</a></h2>
+            <a class="node" id="undergrad" data-to="profile" href="/profile/#education">
+                <strong>Mathematics &amp; Physics</strong>
+                <span>서강대학교 학부</span>
+                <span>컴퓨터공학 미이수</span>
+            </a>
+            <a class="node" id="graduate" data-to="profile" href="/profile/#education">
+                <strong>Data Science</strong>
+                <span>서강대학교 대학원 수학과</span>
+            </a>
         </section>
 
-        <section>
-            <h2>Research Interests</h2>
-
-            <ul>
-                <li>Category Theory & SQL</li>
-                <li>Speech Processing</li>
-                <li>Machine Learning</li>
-                <li>Mathematical Optimization</li>
-            </ul>
+        <section aria-labelledby="thoughts">
+            <h2 class="node" id="thoughts" data-to="author"><a href="/thoughts/">Thoughts</a></h2>
+            <a class="node" id="destructive" data-to="thoughts" href="/thoughts/destructive-thoughts/">
+                <strong>파괴적인 생각</strong>
+                <time datetime="2026-12-31">2026. 12. 31.</time>
+            </a>
+            <a class="node" id="borrowed" data-to="thoughts" href="/thoughts/borrowed-knowledge/">
+                <strong>빌려쓰는 지식</strong>
+                <time datetime="2026-12-31">2026. 12. 31.</time>
+            </a>
         </section>
 
-        <section>
-            <h2>Projects</h2>
-
-            <article class="project">
-                <h3>Speech Assessment</h3>
-                <p>
-                    음성의 감정, 운율 및 음향적 특성을
-                    분석하고 평가하는 프로젝트
-                </p>
-            </article>
-
-            <article class="project">
-                <h3>SQL & Category Theory</h3>
-                <p>
-                    범주론을 활용한 SQL 질의의
-                    의미론과 최적화 연구
-                </p>
-            </article>
-
-            <article class="project">
-                <h3>Badminton Simulator</h3>
-                <p>
-                    3D 기반 배드민턴 전술 분석 및
-                    경기 시뮬레이션 프로젝트 구상
-                </p>
-            </article>
-        </section>
-
-        <section id="thoughts">
-            <h2>Thoughts</h2>
-            <ul class="thought-list">
-                <li>
-                    <a href="/thoughts/destructive-thoughts/">파괴적인 생각</a>
-                    <time datetime="2026-12-31">2026. 12. 31.</time>
-                </li>
-                <li>
-                    <a href="/thoughts/borrowed-knowledge/">빌려쓰는 지식</a>
-                    <time datetime="2026-12-31">2026. 12. 31.</time>
-                </li>
-            </ul>
+        <section aria-labelledby="projects">
+            <h2 class="node" id="projects" data-to="author"><a href="/profile/#projects">Projects</a></h2>
+            <a class="node" id="speech" data-to="projects" href="/profile/#speech">Speech Assessment</a>
+            <a class="node" id="sql" data-to="projects" href="/profile/#sql">SQL &amp; Category Theory</a>
+            <a class="node" id="badminton" data-to="projects" href="/profile/#badminton">Badminton Simulator</a>
         </section>
     </main>
-
-    <footer>
-        <p>© Jinseung Park</p>
-    </footer>
-
 </body>
 </html>
